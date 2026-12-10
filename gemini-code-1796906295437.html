@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورشة المشاريع | تفاصيل صغيرة، تُبنى بعناية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0c0b0b;
+            --bg-elevated: #141212;
+            --card-bg: #181515;
+            --champagne: #d6c1a8;
+            --champagne-light: #ede0d0;
+            --champagne-dark: #9c866d;
+            --text-main: #f5f0eb;
+            --text-muted: #9e958e;
+            --border: rgba(214, 193, 168, 0.16);
+            --border-hover: rgba(214, 193, 168, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.8;
+            background-image: radial-gradient(circle at 50% 0%, rgba(214, 193, 168, 0.06), transparent 55%);
+        }
+
+        /* القائمة العلوية */
+        header {
+            background: rgba(12, 11, 11, 0.85);
+            backdrop-filter: blur(14px);
+            padding: 1.1rem 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: 'Amiri', serif;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--champagne-light);
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--champagne);
+            font-size: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a.link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .nav-links a.link:hover {
+            color: var(--champagne-light);
+        }
+
+        .cta-btn {
+            background: var(--champagne);
+            color: #14110f;
+            padding: 0.55rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--champagne);
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background: var(--champagne-light);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(214, 193, 168, 0.15);
+        }
+
+        .cta-outline {
+            background: transparent;
+            color: var(--champagne-light);
+            border: 1px solid var(--border-hover);
+        }
+
+        .cta-outline:hover {
+            background: rgba(214, 193, 168, 0.08);
+            color: var(--champagne-light);
+        }
+
+        /* الواجهة الرئيسية */
+        .hero {
+            text-align: center;
+            padding: 6.5rem 6% 5rem;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(214, 193, 168, 0.07);
+            color: var(--champagne);
+            padding: 0.35rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.82rem;
+            margin-bottom: 1.6rem;
+            border: 1px solid var(--border);
+            letter-spacing: 0.3px;
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1.3rem;
+            color: var(--text-main);
+        }
+
+        .hero h1 span {
+            color: var(--champagne);
+            font-style: italic;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.6rem;
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        /* الأقسام */
+        section {
+            padding: 4.5rem 6%;
+            max-width: 1140px;
+            margin: auto;
+        }
+
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--border), transparent);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.2rem;
+        }
+
+        .section-header .sub-tag {
+            color: var(--champagne);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+            color: var(--champagne-light);
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* الخدمات */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2.2rem 1.8rem;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            transition: all 0.35s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-4px);
+            background: #1c1818;
+        }
+
+        .card-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(214, 193, 168, 0.08);
+            border: 1px solid var(--border);
+            color: var(--champagne);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin-bottom: 1.3rem;
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: var(--champagne-light);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-weight: 300;
+        }
+
+        /* حاسبة الأسعار التفاعلية */
+        .calculator-container {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 2.2rem;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            align-items: start;
+        }
+
+        .calc-options h3 {
+            margin-bottom: 0.9rem;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--champagne);
+        }
+
+        .addon-list {
+            display: grid;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .addon-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-dark);
+            padding: 0.95rem 1.2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .addon-item:hover {
+            border-color: var(--border-hover);
+        }
+
+        .addon-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--champagne);
+            margin-left: 12px;
+            cursor: pointer;
+        }
+
+        .addon-label {
+            display: flex;
+            align-items: center;
+            font-size: 0.92rem;
+            color: var(--text-main);
+        }
+
+        .addon-price {
+            color: var(--champagne);
+            font-weight: 600;
+            font-size: 0.9rem;
+            direction: ltr;
+        }
+
+        .calc-summary {
+            background: linear-gradient(160deg, #1e1916, #110f0e);
+            padding: 2.2rem 1.8rem;
+            border-radius: 18px;
+            border: 1px solid var(--border-hover);
+            text-align: center;
+        }
+
+        .price-display {
+            font-family: 'Amiri', serif;
+            font-size: 3.4rem;
+            font-weight: 700;
+            color: var(--champagne-light);
+            margin: 0.6rem 0 0.4rem;
+            line-height: 1.1;
+        }
+
+        .price-display span.currency {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.2rem;
+            color: var(--champagne);
+        }
+
+        .duration-badge {
+            display: inline-block;
+            background: rgba(214, 193, 168, 0.1);
+            color: var(--champagne);
+            border: 1px solid var(--border);
+            padding: 0.3rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* خطوات العمل */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .step-box {
+            padding: 1.8rem 1.4rem;
+            background: rgba(24, 21, 21, 0.55);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+
+        .step-box:hover {
+            border-color: var(--border-hover);
+        }
+
+        .step-num {
+            width: 38px;
+            height: 38px;
+            background: rgba(214, 193, 168, 0.12);
+            color: var(--champagne-light);
+            border: 1px solid var(--border-hover);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        .step-box h4 {
+            color: var(--champagne-light);
+            margin-bottom: 0.4rem;
+            font-size: 1.05rem;
+        }
+
+        /* نموذج إرسال المشروع */
+        .project-form {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 22px;
+            max-width: 640px;
+            margin: auto;
+            border: 1px solid var(--border);
+        }
+
+        .form-group { margin-bottom: 1.3rem; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--champagne-light);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-dark);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--champagne);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 0.95rem;
+            background: var(--champagne);
+            color: #14110f;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--champagne-light);
+            box-shadow: 0 6px 20px rgba(214, 193, 168, 0.15);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2.5rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-weight: 300;
+        }
+
+        footer span {
+            color: var(--champagne);
+        }
+
+        @media (max-width: 850px) {
+            .calculator-container { grid-template-columns: 1fr; }
+            .nav-links a.link { display: none; }
+            .hero h1 { font-size: 2.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><span>✦</span> ورشة المشاريع</div>
+        <div class="nav-links">
+            <a href="#services" class="link">خدماتنا</a>
+            <a href="#calculator" class="link">حاسبة التكلفة</a>
+            <a href="#workflow" class="link">منهجية العمل</a>
+            <a href="#start-project" class="cta-btn">ابدأ مشروعك</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <span class="badge">✦ مساحتك المتكاملة لتنفيذ وتطوير الأفكار</span>
+        <h1>نحوّل فكرتك إلى <span>مشروع متكامل</span> يُبنى بعناية</h1>
+        <p>سواء كان لديك مشروع ناشئ، مشروع تخرج، أو فكرة برمجية وتصميمية؛ فريقنا في الورشة يتولى التخطيط، التنفيذ، والتطوير بأدق التفاصيل.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="#calculator" class="cta-btn" style="padding: 0.85rem 2.1rem;">احسب تكلفة مشروعك</a>
+            <a href="#start-project" class="cta-btn cta-outline" style="padding: 0.85rem 2.1rem;">أرسل فكرتك مباشرة</a>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <section id="services">
+        <div class="section-header">
+            <span class="sub-tag">OUR CRAFT</span>
+            <h2>ماذا نقدم في الورشة؟</h2>
+            <p>حلول متكاملة تغطي كافة مراحل بناء المشروع</p>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-icon">✦</div>
+                <h3>تطوير المواقع والتطبيقات</h3>
+                <p>تصميم وبرمجة مواقع إلكترونية، منصات، وتطبيقات عصرية سريعة ومتجاوبة مع كافة الأجهزة.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">❖</div>
+                <h3>التصميم والهوية البصرية</h3>
+                <p>بناء واجهات المستخدم (UI/UX)، الشعارات، والعروض التقديمية الاحترافية للمشاريع.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">◈</div>
+                <h3>دعم وتنفيذ المشاريع الخاصة</h3>
+                <p>مساعدة رواد الأعمال والطلاب في بناء النماذج الأولية (MVP) وتنفيذ المشاريع التقنية والبحثية.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- قسم حاسبة الأسعار التفاعلية -->
+    <section id="calculator">
+        <div class="section-header">
+            <span class="sub-tag">ESTIMATOR</span>
+            <h2>حاسبة التكلفة التقديرية</h2>
+            <p>اختر مواصفات مشروعك واحصل على تقدير فوري للسعر ومدة التنفيذ</p>
+        </div>
+
+        <div class="calculator-container">
+            <div class="calc-options">
+                <h3>١. اختر نوع المشروع الأساسي:</h3>
+                <div class="form-group">
+                    <select id="baseProject" onchange="calculatePrice()">
+                        <option value="100" data-days="4" data-name="موقع تعريفي / صفحة هبوط">موقع تعريفي / صفحة هبوط ($100)</option>
+                        <option value="250" data-days="10" data-name="متجر إلكتروني متكامل">متجر إلكتروني متكامل ($250)</option>
+                        <option value="180" data-days="7" data-name="مشروع تخرج برمجي / أكاديمي">مشروع تخرج برمجي / أكاديمي ($180)</option>
+                        <option value="350" data-days="14" data-name="تطبيق ويب أو نموذج أولي MVP">تطبيق ويب أو نموذج أولي MVP ($350)</option>
+                    </select>
+                </div>
+
+                <h3>٢. أضف المميزات الإضافية:</h3>
+                <div class="addon-list">
+                    <label class="addon-item">
+                        <span class="addon-label">
+                            <input type="checkbox" class="addon" value="60" data-days="3" data-name="لوحة تحكم للإدارة" onchange="calculatePrice()">
+                            لوحة تحكم لإدارة المحتوى (Dashboard)
+                        </span>
+                        <span class="addon-price">+$60</span>
+                    </label>
+
+                    <label class="addon-item">
+                        <span class="addon-label">
+                            <input type="checkbox" class="addon" value="40" data-days="2" data-name="تصميم شعار وهوية بصرية" onchange="calculatePrice()">
+                            تصميم شعار وهوية بصرية كاملة
+                        </span>
+                        <span class="addon-price">+$40</span>
+                    </label>
+
+                    <label class="addon-item">
+                        <span class="addon-label">
+                            <input type="checkbox" class="addon" value="35" data-days="1" data-name="حجز دومين واستضافة" onchange="calculatePrice()">
+                            حجز دومين رسمي ورفع الموقع (استضافة سنة)
+                        </span>
+                        <span class="addon-price">+$35</span>
+                    </label>
+
+                    <label class="addon-item">
+                        <span class="addon-label">
+                            <input type="checkbox" class="addon" value="50" data-days="-3" data-name="تسليم سريع (مستعجل)" onchange="calculatePrice()">
+                            أولوية التنفيذ والتسليم السريع
+                        </span>
+                        <span class="addon-price">+$50</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="calc-summary">
+                <p style="color: var(--text-muted); font-size: 0.9rem;">التكلفة التقديرية الإجمالية</p>
+                <div class="price-display"><span id="totalPrice">100</span> <span class="currency">$</span></div>
+                <div class="duration-badge">المدة المتوقعة: <span id="totalDays">4</span> أيام</div>
+                <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 1.6rem; font-weight: 300;">
+                    * هذا السعر تقديري قابل للتعديل حسب التفاصيل الدقيقة لمشروعك.
+                </p>
+                <button class="submit-btn" onclick="applyEstimate()">اعتماد الباقة وإرسال الطلب</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="workflow">
+        <div class="section-header">
+            <span class="sub-tag">WORKFLOW</span>
+            <h2>كيف نعمل في الورشة؟</h2>
+            <p>٤ خطوات بسيطة تفصلك عن استلام مشروعك</p>
+        </div>
+        <div class="steps">
+            <div class="step-box">
+                <div class="step-num">١</div>
+                <h4>استلام الفكرة</h4>
+                <p style="color: var(--text-muted); font-size: 0.88rem; font-weight: 300;">نستمع لتفاصيل مشروعك ونحدد المتطلبات الأساسية.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">٢</div>
+                <h4>التخطيط والتسعير</h4>
+                <p style="color: var(--text-muted); font-size: 0.88rem; font-weight: 300;">نضع خطة زمنية واضحة مع عرض سعر مناسب.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">٣</div>
+                <h4>التنفيذ والمتابعة</h4>
+                <p style="color: var(--text-muted); font-size: 0.88rem; font-weight: 300;">نبدأ العمل ونطلعك على التحديثات خطوة بخطوة.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">٤</div>
+                <h4>التسليم والدعم</h4>
+                <p style="color: var(--text-muted); font-size: 0.88rem; font-weight: 300;">تسليم المشروع النهائي مع ضمان الدعم الفني والتعديلات.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section id="start-project">
+        <div class="section-header">
+            <span class="sub-tag">GET IN TOUCH</span>
+            <h2>أرسل تفاصيل مشروعك</h2>
+            <p>املأ البيانات وسنتواصل معك فوراً عبر الواتساب لمناقشة التنفيذ</p>
+        </div>
+        <div class="project-form">
+            <div class="form-group">
+                <label>الاسم أو الجهة:</label>
+                <input type="text" id="clientName" placeholder="اكتب اسمك هنا...">
+            </div>
+            <div class="form-group">
+                <label>مجال المشروع:</label>
+                <select id="projectType">
+                    <option value="موقع تعريفي / صفحة هبوط">موقع تعريفي / صفحة هبوط</option>
+                    <option value="متجر إلكتروني متكامل">متجر إلكتروني متكامل</option>
+                    <option value="مشروع تخرج برمجي / أكاديمي">مشروع تخرج برمجي / أكاديمي</option>
+                    <option value="تطبيق ويب أو نموذج أولي MVP">تطبيق ويب أو نموذج أولي MVP</option>
+                    <option value="استشارة أو فكرة أخرى">استشارة أو فكرة أخرى</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>نبذة عن الفكرة والتفاصيل المختارة:</label>
+                <textarea id="projectDetails" rows="4" placeholder="اشرح فكرتك باختصار..."></textarea>
+            </div>
+            <button class="submit-btn" onclick="sendProject()">إرسال الفكرة عبر واتساب</button>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 <span>✦ ورشة المشاريع</span> — Iraq 🇮🇶</p>
+    </footer>
+
+    <script>
+        function calculatePrice() {
+            const baseSelect = document.getElementById("baseProject");
+            const selectedOption = baseSelect.options[baseSelect.selectedIndex];
+            
+            let total = parseInt(selectedOption.value);
+            let days = parseInt(selectedOption.getAttribute("data-days"));
+
+            const addons = document.querySelectorAll(".addon:checked");
+            addons.forEach(addon => {
+                total += parseInt(addon.value);
+                days += parseInt(addon.getAttribute("data-days"));
+            });
+
+            if (days < 2) days = 2;
+
+            document.getElementById("totalPrice").innerText = total;
+            document.getElementById("totalDays").innerText = days;
+        }
+
+        function applyEstimate() {
+            const baseSelect = document.getElementById("baseProject");
+            const selectedOption = baseSelect.options[baseSelect.selectedIndex];
+            const projectName = selectedOption.getAttribute("data-name");
+            const total = document.getElementById("totalPrice").innerText;
+            const days = document.getElementById("totalDays").innerText;
+
+            let selectedAddons = [];
+            document.querySelectorAll(".addon:checked").forEach(addon => {
+                selectedAddons.push(addon.getAttribute("data-name"));
+            });
+
+            document.getElementById("projectType").value = projectName;
+
+            let summaryText = `• الباقة المختارة: ${projectName}\n`;
+            summaryText += `• الإضافات: ${selectedAddons.length > 0 ? selectedAddons.join("، ") : "بدون إضافات"}\n`;
+            summaryText += `• التكلفة التقديرية: $${total} (المدة المتوقعة: ${days} أيام)\n\nتفاصيل إضافية: `;
+
+            document.getElementById("projectDetails").value = summaryText;
+            document.getElementById("start-project").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function sendProject() {
+            const phone = "9647700000000"; // ضع رقم الواتساب هنا
+            
+            const name = document.getElementById("clientName").value;
+            const type = document.getElementById("projectType").value;
+            const details = document.getElementById("projectDetails").value;
+
+            if(name.trim() === "") {
+                alert("يرجى كتابة الاسم أولاً");
+                return;
+            }
+
+            const message = `مرحباً، لدي مشروع أود تنفيذه في الورشة:%0A%0A` +
+                            `👤 *الاسم:* ${name}%0A` +
+                            `📂 *نوع المشروع:* ${type}%0A` +
+                            `💡 *التفاصيل:*%0A${encodeURIComponent(details)}`;
+
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+    </script>
+
+</body>
+</html>
